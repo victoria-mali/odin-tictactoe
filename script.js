@@ -1,7 +1,7 @@
 
 const Gameboard = (function() {
 //creating a board
-    const board = new Array(9).fill(null);
+    const board = new Array(9).fill(0);
 
 // placing a marker
   const placeMarker = (index, marker) => {
@@ -12,16 +12,35 @@ const Gameboard = (function() {
   const getBoard = () => {
     console.log(board);
   }
-  
+
+  const winningCombinations = [
+[0, 1, 2], [3, 4, 5], [6, 7, 8], 
+[0, 3, 6], [1, 4, 7], [2, 5, 8], 
+[0, 4, 8], [2, 4, 6]
+]
+
+const checkWinner = () => {
+    for (let i = 0; i < winningCombinations.length; i++) {
+        const combo = winningCombinations[i];
+        if (board[combo[0]] !== 0 && combo.every((number) => board[number] === board[combo[0]])) {
+            return board[combo[0]];
+        } 
+    }
+
+    if (board.every(cell => cell !== 0)) {
+        return "tie";
+    }
+
+    return false;
+}
+
+
   return {
     placeMarker,
-    getBoard
+    getBoard,
+   checkWinner
   }
 })()
-
-Gameboard.placeMarker(0, "X")
-Gameboard.placeMarker(4, "O")
-Gameboard.getBoard()
 
 
 function createPlayer(name, marker) {
@@ -46,13 +65,27 @@ const Gamecontroller = (function() {
     const getActivePlayer = () => {
         return activePlayer;
     }
-    
+
     //play the round
     const playRound =  (index) => {
         Gameboard.placeMarker(index, activePlayer.marker);
-        switchTurn();
-        Gameboard.getBoard()
-    }
+        const winner = Gameboard.checkWinner();
+        if (winner === "X") { 
+            console.log(`${playerX.name} won!`)
+            return
+        } else if (winner === "O") {
+            console.log(`${playerO.name} won!`)
+            return
+        } else if (winner === "tie") {
+            console.log("It's a tie!")
+            return
+        } else if (winner === false) {
+            switchTurn();
+        }
+        
+        Gameboard.getBoard();
+     }
+
 
    return {
     getActivePlayer,
