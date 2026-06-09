@@ -5,7 +5,12 @@ const Gameboard = (function() {
 
 // placing a marker
   const placeMarker = (index, marker) => {
-    board[index] = marker;
+    if (board[index] === 0) {
+     board[index] = marker;
+    } else {
+        console.log("Choose an available space!")
+        return false; 
+    }
   }
 
 // showing the board
@@ -19,6 +24,7 @@ const Gameboard = (function() {
 [0, 4, 8], [2, 4, 6]
 ]
 
+//check win
 const checkWinner = () => {
     for (let i = 0; i < winningCombinations.length; i++) {
         const combo = winningCombinations[i];
@@ -34,11 +40,17 @@ const checkWinner = () => {
     return false;
 }
 
+//clear the board
+const clearBoard = () => {
+    board.forEach((item, index) => board[index] = 0);
+}
+
 
   return {
     placeMarker,
     getBoard,
-   checkWinner
+   checkWinner,
+   clearBoard
   }
 })()
 
@@ -58,26 +70,32 @@ const Gamecontroller = (function() {
     const switchTurn = () => {
         if (activePlayer === playerX) {
             activePlayer = playerO;
-        } else 
-            activePlayer = playerX;
-    }
+        } else if (activePlayer === playerO) {
+             activePlayer = playerX;
+    }}
 
     const getActivePlayer = () => {
         return activePlayer;
     }
 
     //play the round
-    const playRound =  (index) => {
-        Gameboard.placeMarker(index, activePlayer.marker);
+    const playRound = (index) => {
+        const validMove = Gameboard.placeMarker(index, activePlayer.marker);
+        if (validMove === false) return;
+        console.log(activePlayer)
+
         const winner = Gameboard.checkWinner();
         if (winner === "X") { 
             console.log(`${playerX.name} won!`)
+            Gameboard.clearBoard();
             return
         } else if (winner === "O") {
             console.log(`${playerO.name} won!`)
+            Gameboard.clearBoard();
             return
         } else if (winner === "tie") {
             console.log("It's a tie!")
+            Gameboard.clearBoard();
             return
         } else if (winner === false) {
             switchTurn();
@@ -92,3 +110,4 @@ const Gamecontroller = (function() {
     playRound
   }
 })()
+
