@@ -2,10 +2,13 @@
 const Gameboard = (function() {
 //creating a board
     const board = new Array(9).fill(0);
-    const boardDiv = document.querySelector(".board");
-    // creating the ui of the
+    let boardDiv = document.querySelector(".board");
+    let cell;
+
+
+    // creating the ui of the board
     board.forEach((value, index) => {
-    let cell = document.createElement("button");
+    cell = document.createElement("button");
     cell.classList.add("cell");
     cell.dataset.index = index;
     boardDiv.appendChild(cell);
@@ -50,18 +53,33 @@ const checkWinner = () => {
 
     return false;
 }
+    const cells = document.querySelectorAll(".cell");
 
-//clear the board
-const clearBoard = () => {
+    //clear the board
+    const clearBoard = () => {
     board.forEach((item, index) => board[index] = 0);
 }
 
 
+/* // start new game 
+const startNewGame = () => {
+    clearBoard();
+    const newGameBtn = document.createElement("button");
+
+    newGameBtn.classList.add("new-game-btn");
+    newGameBtn.textContent = "Start new game";
+    boardDiv.appendChild(newGameBtn);
+
+    newGameBtn.addEventListener("click", (event) => {
+    cells.forEach(cell => cell.textContent = "");
+  })
+} */
+
   return {
     placeMarker,
     getBoard,
-   checkWinner,
-   clearBoard
+    clearBoard,
+   checkWinner
   }
 })()
 
@@ -92,6 +110,7 @@ const GameController = (function() {
         return activePlayer;
     }
 
+    const cells = document.querySelectorAll(".cell");
 
     //play the round
     const playRound = (index) => {
@@ -99,40 +118,60 @@ const GameController = (function() {
         
         if (validMove === false) return;
         console.log(activePlayer);
+        cells[index].textContent = activePlayer.marker;
 
         const winner = Gameboard.checkWinner();
         if (winner === "X") { 
             turnDiv.textContent = `${playerX.name} won!`;
             console.log(`${playerX.name} won!`)
-            Gameboard.clearBoard();
+
             return
         } else if (winner === "O") {
             turnDiv.textContent = `${playerO.name} won!`;
             console.log(`${playerO.name} won!`)
-            Gameboard.clearBoard();
+
             return
         } else if (winner === "tie") {
             turnDiv.textContent = "It's a tie!";
             console.log("It's a tie!")
-            Gameboard.clearBoard();
             return
         } else if (winner === false) {
             switchTurn();
-        }
+        } 
         
        Gameboard.getBoard();
      }
 
 
     // play round by pressing the buttons
-     const cells = document.querySelectorAll(".cell");
     cells.forEach((cell) => {
     cell.addEventListener("click", (event) => {
-        let activeCell = event.target;
-        activeCell.textContent = activePlayer.marker;
-        playRound(cell.dataset.index);
+        playRound(Number(cell.dataset.index));
     })
+
 });
+
+    //clear the board
+const clearBoard = () => {
+    Gameboard.clearBoard();
+    cells.forEach((cell, index) => {
+    cell.textContent = "";
+})
+}
+
+ // start new game 
+const startNewGame = () => {
+    let boardDiv = document.querySelector(".board");
+    const newGameBtn = document.querySelector(".new-game-btn");
+
+    newGameBtn.addEventListener("click", (event) => {
+    clearBoard();
+    activePlayer = playerX;
+    turnDiv.textContent = playerX.name;
+  })
+}
+
+startNewGame();
 
 
    return {
