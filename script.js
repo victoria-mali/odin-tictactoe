@@ -1,5 +1,5 @@
-
 const Gameboard = (function() {
+
 //creating a board
     const board = new Array(9).fill(0);
     let boardDiv = document.querySelector(".board");
@@ -61,25 +61,11 @@ const checkWinner = () => {
 }
 
 
-/* // start new game 
-const startNewGame = () => {
-    clearBoard();
-    const newGameBtn = document.createElement("button");
-
-    newGameBtn.classList.add("new-game-btn");
-    newGameBtn.textContent = "Start new game";
-    boardDiv.appendChild(newGameBtn);
-
-    newGameBtn.addEventListener("click", (event) => {
-    cells.forEach(cell => cell.textContent = "");
-  })
-} */
-
   return {
     placeMarker,
     getBoard,
     clearBoard,
-   checkWinner
+   checkWinner,
   }
 })()
 
@@ -91,12 +77,31 @@ function createPlayer(name, marker) {
 
 const GameController = (function() {
     // creating the players
-    const playerX = createPlayer("Player X", "X")
-    const playerO = createPlayer("Players O", "O")
-    const turnDiv = document.querySelector(".turn");
+      const dialog =  document.getElementById("dialog");
+  const player1 = document.getElementById("player1");
+  const player2 = document.getElementById("player2");
+  const submitBtn = document.querySelector(".submit-btn");
+  dialog.showModal();
 
+let playerX;
+let playerO;
+let activePlayer;
+ const turnDiv = document.querySelector(".turn");
+
+
+submitBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    let inputPlayer1 = player1.value;
+    let inputPlayer2 = player2.value;
+    playerX = createPlayer(inputPlayer1, "X");
+    playerO = createPlayer(inputPlayer2, "O");
+    activePlayer = playerX;
+    turnDiv.textContent = playerX.name;
+    dialog.close();
+})
+
+   
     //swap active player
-    let activePlayer = playerX;
     const switchTurn = () => {
         if (activePlayer === playerX) {
             activePlayer = playerO;
@@ -171,7 +176,7 @@ const startNewGame = () => {
   })
 }
 
-startNewGame();
+ startNewGame();
 
 
    return {

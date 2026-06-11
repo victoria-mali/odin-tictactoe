@@ -9,6 +9,23 @@
 <body>
     <div class="container">
         <h1>Tic Tac Toe</h1>
+        <div class="player-inputs">
+            <dialog id="dialog">
+                    <form action="" method="get">
+                          <label for="player1">
+                Player 1 name
+                <input id="player1" type="text">
+            </label>
+
+                <label for="player2">
+                Player 2 name
+                <input id="player2" type="text">
+            </label>
+            <button class="submit-btn" type="submit">Submit</button> 
+            </form>  
+            </dialog>
+
+        </div>
         <h2 class="turn">Player X's turn</h2>
         <div class="board"></div>
         <button class="new-game-btn">Start new game</button>
