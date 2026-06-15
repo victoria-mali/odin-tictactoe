@@ -11,24 +11,25 @@
         <h1>Tic Tac Toe</h1>
         <div class="player-inputs">
             <dialog id="dialog">
+                <h2>First input the players' names</h2>
                     <form method="dialog">
                           <label for="player1">
-                Player 1 name
+                Player X name:
                 <input id="player1" name="player1" type="text" required>
             </label>
 
                 <label for="player2">
-                Player 2 name
+                Player O name:
                 <input id="player2" name="player2" type="text" required>
             </label>
-            <button class="submit-btn" type="submit">Submit</button> 
+            <button class="btn submit-btn" type="submit">Start the game</button> 
             </form>  
             </dialog>
 
         </div>
         <h2 class="turn">Player X's turn</h2>
         <div class="board"></div>
-        <button class="new-game-btn">Start new game</button>
+        <button class="btn new-game-btn">Start a new game</button>
         
     </div>
     <script src="script.js"></script>

@@ -96,7 +96,7 @@ form.addEventListener("submit", (event) => {
     playerX = createPlayer(inputPlayer1, "X");
     playerO = createPlayer(inputPlayer2, "O");
     activePlayer = playerX;
-    turnDiv.textContent = playerX.name;
+    turnDiv.textContent = `${playerX.name}'s turn`;
     dialog.close();
 })
 
@@ -105,10 +105,10 @@ form.addEventListener("submit", (event) => {
     const switchTurn = () => {
         if (activePlayer === playerX) {
             activePlayer = playerO;
-            turnDiv.textContent = playerO.name;
+            turnDiv.textContent = `${playerO.name}'s turn`
         } else if (activePlayer === playerO) {
              activePlayer = playerX;
-             turnDiv.textContent = playerX.name;
+             turnDiv.textContent = `${playerX.name}'s turn`;
     }}
 
     const getActivePlayer = () => {
@@ -117,28 +117,31 @@ form.addEventListener("submit", (event) => {
 
     const cells = document.querySelectorAll(".cell");
 
+    // disable buttons after game is over
+    const disableCells = () => {
+        cells.forEach(cell => cell.disabled = true);
+    }
+
     //play the round
     const playRound = (index) => {
         const validMove = Gameboard.placeMarker(index, activePlayer.marker);
         
         if (validMove === false) return;
-        console.log(activePlayer);
         cells[index].textContent = activePlayer.marker;
 
         const winner = Gameboard.checkWinner();
         if (winner === "X") { 
             turnDiv.textContent = `${playerX.name} won!`;
-            console.log(`${playerX.name} won!`)
-
+            disableCells();
             return
         } else if (winner === "O") {
             turnDiv.textContent = `${playerO.name} won!`;
-            console.log(`${playerO.name} won!`)
+            disableCells();
 
             return
         } else if (winner === "tie") {
             turnDiv.textContent = "It's a tie!";
-            console.log("It's a tie!")
+            disableCells();
             return
         } else if (winner === false) {
             switchTurn();
@@ -171,8 +174,9 @@ const startNewGame = () => {
 
     newGameBtn.addEventListener("click", (event) => {
     clearBoard();
+    cells.forEach(cell => cell.disabled = false);
     activePlayer = playerX;
-    turnDiv.textContent = playerX.name;
+    turnDiv.textContent = `${playerX.name}'s turn`;
   })
 }
 
