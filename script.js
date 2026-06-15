@@ -89,8 +89,8 @@ let activePlayer;
  const turnDiv = document.querySelector(".turn");
 
 
-submitBtn.addEventListener("click", (event) => {
-    event.preventDefault();
+const form = document.querySelector("dialog form");
+form.addEventListener("submit", (event) => {
     let inputPlayer1 = player1.value;
     let inputPlayer2 = player2.value;
     playerX = createPlayer(inputPlayer1, "X");
